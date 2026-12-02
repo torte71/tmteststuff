@@ -51,7 +51,7 @@ See [Armbian images](armbian_images.html#download-options) for a description of 
 
 ### Downloading and flashing the image
 - ~~Decide if you want to use Debian-Trixie or Ubuntu-Noble as a base:~~\
-  As of 2026-11-12: Some Klipper extensions (e.g. moonraker-obico) are not yet compatible with python-3.14!\
+  As of 2026-12-02: Some Klipper extensions (e.g. moonraker-obico) are not yet compatible with python-3.14!\
   In doubt, stay with Debian Trixie for now.
   - Images used for testing:
     - [Armbian 26.11.3 Trixie Minimal / IOT](https://dl.armbian.com/mksklipad50/Trixie_current_minimal)
