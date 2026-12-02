@@ -259,6 +259,7 @@ cd
 ```
 >
 > And when you are done, execute `exit` to switch back to the default user.
+
   * Instead of separately downloading each of the packages below, you can fetch and unpack the whole archive:
 ```
 wget https://torte71.github.io/tmteststuff/files/sovolize.tar.bz2
