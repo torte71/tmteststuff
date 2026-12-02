@@ -206,7 +206,7 @@ ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e5e3", ENV{LIBINPUT_CALIBRATION_MATR
   - Reload udev rules:
     - Execute `sudo udevadm control --reload-rules && udevadm trigger`
   - Restart KlipperScreen:
-    - Execute `sudo service KlipperScreen restart`
+    - Execute `sudo systemctl restart KlipperScreen`
 
 - Set up numpy and matplotlib (required for input shaping)
   - Execute (on recent images like *Trixie/Noble* or newer):
@@ -227,7 +227,7 @@ make
 sudo make flash
 sudo cp ./scripts/klipper-mcu.service /etc/systemd/system/
 sudo systemctl enable klipper-mcu.service
-sudo service klipper restart
+sudo systemctl restart klipper
 ```
 
 - Compile Klipper for "mcu" (the printer board)  
@@ -342,12 +342,12 @@ Mainsail and Fluidd store their settings in a database: `~/printer_data/database
 (These also contain metadata for the existing gcode files, like thumbnails, print settings, etc.)
 
 In most cases it is possible to copy your old database, but you should stop the moonraker service before doing this:
-- Stop moonraker service: `sudo service moonraker stop`
-- Ensure moonraker really has stopped: `sudo service moonraker stop`
+- Stop moonraker service: `sudo systemctl stop moonraker`
+- Ensure moonraker really has stopped: `sudo systemctl stop moonraker`
   - Make sure the output reads "Active: inactive (dead)" and **not** "Active: active (running)"
 - Make a backup of the "database" directory: `cp -a ~/printer_data/database ~/printer_data/database.bak`
 - Copy your old "moonraker-sql.db" (and possibly other files existing in your old "database" directory) into the "database" directory
-- Restart moonraker: `sudo service moonraker stop`
+- Restart moonraker: `sudo systemctl stop moonraker`
 - If that does not work
   - Try rebooting the device
   - Revert to the old database if you encounter problems
