@@ -1,11 +1,11 @@
 ---
-title: Rebuilding on Armbian standard v25.8.1 Trixie (MKS-KLIPAD50)
+title: Rebuilding on Armbian standard v27.x.y Trixie (MKS-KLIPAD50)
 layout: page
 parent: Custom firmware options
 nav_order: 3
 has_toc: false
 ---
-# Rebuilding on Armbian standard v25.8.1 Trixie (MKS-KLIPAD50)
+# Rebuilding on Armbian standard v27.x.y Trixie (MKS-KLIPAD50)
 {: .no_toc }
 ### Contents:
 {: .no_toc }
@@ -17,7 +17,7 @@ Since February 2025, the MKS-Klipad50 board is natively supported by Armbian.
 
 The required Makerbase kernel patches ported by Maxim Medvedev have been integrated into mainline Armbian in December 2024.
 
-This means, that it is now possible to update the kernel like any other package, no more hazzles with replacing DTB files, etc.
+This means, that it is now possible to update the kernel like any other package, no more hassles with replacing DTB files, etc.
 
 ## Different image options
 
@@ -70,8 +70,11 @@ See [Armbian images](armbian_images.html#download-options) for a description of 
   - Write the extracted .img file to the eMMC card (e.g. using [Armbian imager](https://imager.armbian.com/), [Balena Etcher](https://www.balena.io/etcher/) or [Rufus](https://rufus.ie/en/)).
 
 ### Accessing the screen
-- You can either use a serial connection (recommended) or work directly on the screen
-  - Option 1) Serial access:
+- Starting in December 2026, Armbian now comes with a graphical installer with onscreen keyboard.\
+  You don't actually need serial console access for the initial setup (wifi, usernames, etc.)
+  - **Option 1): Graphical installer**
+    - Simply use the onscreen keyboard on the touchscreen
+  - **Option 2) Serial access:**
     - Power up the device without the eMMC inserted
     - Keep the power button pressed for some seconds until the device goes into soft-off state (which has serial access enabled)
     - Open the devicemanager to see, which COM-ports are already on your system
@@ -84,7 +87,7 @@ See [Armbian images](armbian_images.html#download-options) for a description of 
       - Stop bits: 1
       - Parity: None
       - Flow control: None (or use XON/XOFF to reduce some onscreen garbage)
-  - Option 2) Direct access:
+  - **Option 3) Direct access:**
     - Plug an USB-keyboard into any of the device's USB ports
     - Disadvantages:
       - Very small
@@ -93,31 +96,40 @@ See [Armbian images](armbian_images.html#download-options) for a description of 
 
 ### Initial setup
 - Press the power button to boot the device
-- Press Enter to start the first login setup on this console.
-- Answer the account setup questions:
-  - Enter root password (e.g. "makerbase"), repeat once more
-  - The server image will ask for the "default system command shell"
-    - Choose "1" for "bash" (unless you know better)
-  - Enter username (e.g. "mks")
-  - Enter user password (e.g. "makerbase"), repeat once more
-  - Enter real name (e.g. "Mks")
+- **Graphical installer:**
+  - Select WiFi access point from list
+  - Enter password
+  - Press "Connect"\
+    (next screen)
+  - Enter the username (e.g. "mks") and password (twice)
+  - Click "Customize" if desired to change full username, timezone, language, keyboard, kernel, ssh root password\
+    (to return from custom option, press "Next" with empty username)
+  - Click "Next" to finish setup
+- **Serial console:** (or USB keyboard)
+- Press "y" on the first question:\
+```
+The first-run setup runs on the screen.
+Stop it and continue the setup here? [y/N] y
+```
+- Press ENTER on next question:\
+```
+  Press Enter to start the first login setup on this console.
+```
+- It may ask again: Press y\
+```
+  The first-run setup runs on /dev/tty1.
+  Continue it here? [y/N] y
+```
+- Select the WiFi accesspoint from the menu
+- You can also press "k" to select keyboard layout (useful if you are connected with a real keyboard)
+- Enter the WiFi password
+- On the next screen enter the desired username (e.g. "mks")
+- From here on you can always press TAB for customizations like: shell, language, timezone, keyboard, enabled ssh password for root. Press TAB again to return
+- Enter your password - and repeat it on the next page
+- Finally select the kernel (stay with the default/recommended kernel unless you know what you are doing)
 
 ### Network setup
-- If you use an USB-Ethernet adapter, skip to "Locale setup"
-
-- If you connect via WiFi:
-  - Answer "y" to "connect via wireless?" (or just press ENTER)
-  - Select your access point in the dialog
-  - Enter your WiFi password
-
-- Locale setup
-  - When asked "Set user language based on your location?":
-    - Choose what you want. I prefer "no", because untranslated error-messages give better online search results
-  - When asked for generating locales:
-    - If you use a user language other than english, you may want to select a different encoding from the list
-    - Otherwise just skip locale generation (choose the highest/last number on that list)
-
-The next steps are **only required for the minimal image**
+The next steps are **required for the minimal images**
 - Switch to NetworkManager
   - Install NetworkManager:  
     - Execute `apt update && apt -y install network-manager`
@@ -127,10 +139,6 @@ The next steps are **only required for the minimal image**
     - Execute `sed -i "/renderer:/ s/networkd/NetworkManager/" /etc/netplan/*.yaml`
 
 ### Preparing Klipper setup
-- If you didn't generate locales, then you may want to set your timezone:
-  - Execute `dpkg-reconfigure tzdata`\
-    (This is also possible using armbian-config -\> "Localisation" -\> "Change global timezone")
-
 - Rename your device from "mksklipad50" to "mkspi" (as it was in prior images):
   - Execute `nano /etc/hostname`
   - Replace "mksklipad50" with "mkspi"
@@ -214,7 +222,7 @@ ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e5e3", ENV{LIBINPUT_CALIBRATION_MATR
 sudo apt install -y python3-numpy python3-matplotlib libatlas3-base libopenblas-dev
 ~/klippy-env/bin/pip install -v numpy
 ```
-  - Note: For older *Bookworm* based images), use `libatlas-base-dev` instead of `libatlas3-base`
+  - Note: For older *Bookworm* based images, use `libatlas-base-dev` instead of `libatlas3-base`
 
 - Set up secondary mcu: (see <https://www.klipper3d.org/RPi_microcontroller.html>)
   - Execute `cd ~/klipper ; make menuconfig`
@@ -253,7 +261,7 @@ Now you should have a working Klipper installation (with just a basic "printer.c
 {: .note }
 > The next steps need to be done as root. Execute
 >
-````
+```
 sudo su
 cd
 ```
@@ -343,11 +351,11 @@ Mainsail and Fluidd store their settings in a database: `~/printer_data/database
 
 In most cases it is possible to copy your old database, but you should stop the moonraker service before doing this:
 - Stop moonraker service: `sudo systemctl stop moonraker`
-- Ensure moonraker really has stopped: `sudo systemctl stop moonraker`
+- Ensure moonraker really has stopped: `sudo systemctl status moonraker`
   - Make sure the output reads "Active: inactive (dead)" and **not** "Active: active (running)"
 - Make a backup of the "database" directory: `cp -a ~/printer_data/database ~/printer_data/database.bak`
 - Copy your old "moonraker-sql.db" (and possibly other files existing in your old "database" directory) into the "database" directory
-- Restart moonraker: `sudo systemctl stop moonraker`
+- Restart moonraker: `sudo systemctl start moonraker`
 - If that does not work
   - Try rebooting the device
   - Revert to the old database if you encounter problems
